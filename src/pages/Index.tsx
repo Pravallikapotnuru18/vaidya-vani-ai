@@ -1,12 +1,28 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from 'react';
+import { Language, translations, getFontClass } from '@/lib/translations';
+import Header from '@/components/Header';
+import HeroSection from '@/components/HeroSection';
+import FeaturesSection from '@/components/FeaturesSection';
+import HowItWorks from '@/components/HowItWorks';
+import UploadSection from '@/components/UploadSection';
 
 const Index = () => {
+  const [language, setLanguage] = useState<Language>('en');
+  const t = translations[language];
+  const fontClass = getFontClass(language);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className={`min-h-screen bg-background ${fontClass}`}>
+      <Header language={language} onLanguageChange={setLanguage} />
+      <HeroSection language={language} />
+      <FeaturesSection language={language} />
+      <HowItWorks language={language} />
+      <UploadSection language={language} />
+      <footer className="border-t border-border bg-card py-8">
+        <p className={`text-center text-sm text-muted-foreground ${fontClass}`}>
+          {t.footer}
+        </p>
+      </footer>
     </div>
   );
 };
