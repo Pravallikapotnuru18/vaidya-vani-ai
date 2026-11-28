@@ -14,7 +14,92 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      medical_reports: {
+        Row: {
+          created_at: string
+          id: string
+          language: string
+          parameters: Json
+          quality_score: number
+          recommendations: Json
+          report_date: string | null
+          report_type: string
+          reupload_recommended: boolean
+          summary: string
+          urgency: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          language?: string
+          parameters?: Json
+          quality_score?: number
+          recommendations?: Json
+          report_date?: string | null
+          report_type?: string
+          reupload_recommended?: boolean
+          summary: string
+          urgency?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          language?: string
+          parameters?: Json
+          quality_score?: number
+          recommendations?: Json
+          report_date?: string | null
+          report_type?: string
+          reupload_recommended?: boolean
+          summary?: string
+          urgency?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "medical_reports_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          age: number | null
+          allergies: string
+          conditions: string
+          created_at: string
+          display_name: string
+          id: string
+          preferred_language: string
+          updated_at: string
+        }
+        Insert: {
+          age?: number | null
+          allergies?: string
+          conditions?: string
+          created_at?: string
+          display_name?: string
+          id: string
+          preferred_language?: string
+          updated_at?: string
+        }
+        Update: {
+          age?: number | null
+          allergies?: string
+          conditions?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          preferred_language?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
