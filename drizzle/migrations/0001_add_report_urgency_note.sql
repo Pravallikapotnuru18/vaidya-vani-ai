@@ -1,0 +1,1 @@
+ALTER TABLE public.medical_reports ADD COLUMN urgency_note text NOT NULL DEFAULT '';

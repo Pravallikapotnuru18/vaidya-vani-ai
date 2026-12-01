@@ -27,6 +27,7 @@ export type Database = {
           reupload_recommended: boolean
           summary: string
           urgency: string
+          urgency_note: string
           user_id: string
         }
         ComputedFields: never
@@ -42,6 +43,7 @@ export type Database = {
           reupload_recommended?: boolean
           summary: string
           urgency?: string
+          urgency_note?: string
           user_id: string
         }
         Update: {
@@ -56,6 +58,7 @@ export type Database = {
           reupload_recommended?: boolean
           summary?: string
           urgency?: string
+          urgency_note?: string
           user_id?: string
         }
         Relationships: [
