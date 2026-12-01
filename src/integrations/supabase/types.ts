@@ -19,9 +19,9 @@ export type Database = {
           created_at: string
           id: string
           language: string
-          parameters: Json
+          parameters: NonNullable<Json>
           quality_score: number
-          recommendations: Json
+          recommendations: NonNullable<Json>
           report_date: string | null
           report_type: string
           reupload_recommended: boolean
@@ -29,13 +29,14 @@ export type Database = {
           urgency: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           language?: string
-          parameters?: Json
+          parameters?: NonNullable<Json>
           quality_score?: number
-          recommendations?: Json
+          recommendations?: NonNullable<Json>
           report_date?: string | null
           report_type?: string
           reupload_recommended?: boolean
@@ -47,9 +48,9 @@ export type Database = {
           created_at?: string
           id?: string
           language?: string
-          parameters?: Json
+          parameters?: NonNullable<Json>
           quality_score?: number
-          recommendations?: Json
+          recommendations?: NonNullable<Json>
           report_date?: string | null
           report_type?: string
           reupload_recommended?: boolean
@@ -78,6 +79,7 @@ export type Database = {
           preferred_language: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           allergies?: string
